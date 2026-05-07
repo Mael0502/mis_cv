@@ -1,0 +1,178 @@
+/* =========================================
+   1. VARIABLES Y FONDO DE GALAXIA
+   ========================================= */
+:root {
+    /* FONDO DE GALAXIA (image_16.png) */
+    --bg-body-image: url('../assets/images/fondo_galaxia.png');
+    
+    /* Colores Modo Claro */
+    --bg-card: rgba(255, 255, 255, 0.95); /* Blanco ligeramente translúcido */
+    --text-main: #2c3e50;
+    --text-secondary: #546e7a;
+    --header-bg: rgba(44, 62, 80, 0.9); /* Azul oscuro translúcido */
+    --accent: #3498db;
+    --white: #ffffff;
+    --skill-bg: #e1e8ed;
+    --skill-text: #2c3e50;
+}
+
+/* 2. VARIABLES MODO OSCURO */
+#dark-mode-toggle:checked ~ .content-wrapper {
+    /* Mantenemos la misma imagen de fondo */
+    --bg-card: rgba(30, 30, 30, 0.95); /* Gris muy oscuro translúcido */
+    --text-main: #ffffff;
+    --text-secondary: #cccccc;
+    --header-bg: rgba(0, 0, 0, 0.8); /* Negro translúcido */
+    --accent: #5dade2; /* Un azul más claro para contraste */
+    --skill-bg: #333333;
+    --skill-text: #ffffff;
+}
+
+/* =========================================
+   3. ESTILOS BASE Y FONDO
+   ========================================= */
+* {
+    margin: 0; padding: 0;
+    box-sizing: border-box;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* Aplicamos la imagen de galaxia */
+    background-image: var(--bg-body-image);
+    background-size: cover;       /* Cubre toda la pantalla */
+    background-position: center;  /* Centrada */
+    background-attachment: fixed; /* No se mueve al hacer scroll */
+    color: var(--text-main);
+    line-height: 1.6;
+}
+
+/* REFUERZO TEXTO BLANCO MODO OSCURO */
+#dark-mode-toggle:checked ~ .content-wrapper :is(p, span, h1, h2, h3, div, .year, .level) {
+    color: var(--text-main);
+}
+
+/* INTERRUPTOR MODO OSCURO */
+.dark-mode-checkbox { display: none; }
+.dark-mode-label {
+    position: fixed; top: 15px; right: 15px;
+    width: 45px; height: 45px;
+    background: rgba(0,0,0,0.5); /* Fondo sutil */
+    border: 2px solid white; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; z-index: 1000;
+}
+.dark-mode-label .sun { display: none; }
+#dark-mode-toggle:checked + .dark-mode-label .sun { display: inline; }
+#dark-mode-toggle:checked + .dark-mode-label .moon { display: none; }
+
+/* =========================================
+   4. HEADER Y FOTO DE PERFIL
+   ========================================= */
+.main-header {
+    background-color: var(--header-bg);
+    color: white; padding: 50px 20px; text-align: center;
+    backdrop-filter: blur(5px); /* Efecto esmerilado */
+}
+
+.profile-pic {
+    width: 130px; height: 130px;
+    border-radius: 50%;
+    border: 4px solid white;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto 15px;
+}
+
+.header-text h1 { font-size: 1.7rem; margin-bottom: 5px; }
+.tagline { font-size: 1rem; opacity: 0.9; font-weight: 300; }
+
+/* =========================================
+   5. CONTENEDOR MÓVIL (COLUMN-REVERSE)
+   ========================================= */
+.container {
+    padding: 15px;
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column-reverse; /* Perfil arriba en móvil */
+}
+
+.sidebar, .main-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.main-content { margin-bottom: 20px; }
+
+/* =========================================
+   6. CARDS Y ELEMENTOS
+   ========================================= */
+.card {
+    background-color: var(--bg-card);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2); /* Sombra más fuerte */
+    height: fit-content;
+    backdrop-filter: blur(3px); /* Ligero desenfoque de fondo */
+}
+
+.card h2 {
+    color: var(--accent); margin-bottom: 15px;
+    font-size: 1.25rem; border-bottom: 2px solid var(--accent);
+    display: inline-block; padding-bottom: 3px;
+}
+
+/* TECNOLOGÍAS */
+.skills-container { display: flex; flex-wrap: wrap; gap: 8px; }
+.skill-tag {
+    background-color: var(--skill-bg);
+    color: var(--skill-text);
+    padding: 7px 14px; border-radius: 20px;
+    font-size: 0.85rem; font-weight: bold;
+}
+
+/* IDIOMAS */
+.lang-item { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid rgba(0,0,0,0.05); }
+.level { font-weight: bold; color: var(--accent); }
+
+/* FORMACIÓN Y PROYECTOS */
+.timeline-item { padding-left: 15px; border-left: 3px solid var(--accent); margin-bottom: 20px; }
+.year { font-size: 0.85rem; font-weight: bold; color: var(--accent); }
+.project-img { width: 100%; border-radius: 10px; margin: 12px 0; border: 1px solid rgba(255,255,255,0.1); }
+
+/* BOTONES CONTACTO */
+.contact-buttons { display: flex; flex-direction: column; gap: 10px; }
+.btn-contact {
+    text-decoration: none; color: white; padding: 14px;
+    border-radius: 10px; text-align: center; font-weight: bold;
+    background-color: var(--accent);
+}
+.btn-git { background-color: #24292e; }
+.btn-fb { background-color: #1877f2; }
+
+/* =========================================
+   7. ADAPTACIÓN DESKTOP (850px+)
+   ========================================= */
+@media (min-width: 850px) {
+    .header-content { display: flex; align-items: center; justify-content: center; text-align: left; gap: 40px; max-width: 1000px; margin: 0 auto; }
+    .profile-pic { margin: 0; width: 160px; height: 160px; }
+
+    .container {
+        display: grid;
+        grid-template-columns: 320px 1fr;
+        flex-direction: row; /* Desactiva reverse */
+        gap: 30px;
+        max-width: 1150px;
+        padding: 40px 20px;
+        align-items: start;
+    }
+    .main-content { margin-bottom: 0; }
+    .card { padding: 30px; }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+    .container { display: grid; grid-template-columns: 1fr 1fr; flex-direction: row; align-items: start; }
+}
